@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: linear-gradient(to right, #2c5364, #203a43, #0f2027);
+  background-attachment: fixed;
+  color: #e6f1f5;
+  min-height: 100vh;
+}
+
+::selection {
+  background: #7fdbca;
+  color: #0f2027;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0f2027;
+}
+::-webkit-scrollbar-thumb {
+  background: #2c5364;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #7fdbca;
+}
+
+.section-shell {
+  @apply mx-auto max-w-5xl px-6 sm:px-8;
+}
+
+.glass-card {
+  @apply rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm;
+}
+
+.reveal {
+  opacity: 0;
+}
+
+.reveal.in-view {
+  animation: fadeUp 0.7s ease-out forwards;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
